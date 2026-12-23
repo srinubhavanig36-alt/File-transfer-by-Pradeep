@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061027"><title>File Transfer by Pradeep</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>FILE TRANSFER BY PRADEEP</h1><p>Share files. Anywhere. At high speed.</p></header>
+<main>
+<section id="home">
+  <button id="goSend">Send files</button>
+  <button id="goReceive" class="alt">Receive files</button>
+</section>
+<section id="send" hidden>
+  <label>Pairing code from the other device<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+  <label>Files to send<input id="files" type="file" multiple></label>
+  <button id="connect">Connect and send</button>
+</section>
+<section id="receive" hidden>
+  <p>Enter this code on the sending device, or scan the QR code with its camera.</p>
+  <output id="myCode">······</output><div id="qr"></div>
+</section>
+<section id="transfer" hidden>
+  <p id="status" role="status"></p>
+  <ul id="list"></ul>
+  <div id="ask" hidden><button id="accept">Accept files</button><button id="reject" class="alt">Decline</button></div>
+  <progress id="bar" max="1" value="0"></progress><p id="stats"></p>
+  <button id="pause" class="alt" hidden>Pause</button>
+</section>
+<button id="home_btn" class="link" hidden>Cancel and go home</button>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body></html>
